@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Post Utilization{% endblock %}
+
+{% block page_title %}Post Utilization Update{% endblock %}
+
+{% block content %}
+<p class="lead">Provide transparent details on how donated funds were used for specific projects.</p>
+
+<form method="POST" action="{{ url_for('post_utilization') }}">
+    <div class="mb-3">
+        <label for="description" class="form-label">Utilization Details (Be specific about the impact):</label>
+        <textarea class="form-control" id="description" name="description" rows="8" required></textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-info">Publish Update</button>
+</form>
+{% endblock %}

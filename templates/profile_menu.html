@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h5 class="text-white fw-bold mb-3 text-center">Profile Menu</h5>
+<div class="bg-dark rounded-4 p-4 mb-3 text-white shadow-sm">
+    <a href="{{ url_for('edit_profile') }}" 
+       class="d-block mb-3 text-decoration-none text-white fw-semibold">
+        Edit Profile
+    </a>
+    <a href="{{ url_for('privacy') }}" 
+       class="d-block mb-3 text-decoration-none text-white-50">
+        Privacy & Visibility
+    </a>
+    <a href="{{ url_for('family') }}" 
+       class="d-block mb-3 text-decoration-none text-white-50">
+        Family Members
+    </a>
+    <a href="{{ url_for('medical') }}" 
+       class="d-block mb-3 text-decoration-none text-white-50">
+        Medical Info
+    </a>
+    <hr class="border-secondary">
+    <a href="{{ url_for('logout') }}" 
+       class="d-block text-decoration-none text-danger fw-semibold">
+        Logout
+    </a>
+</div>
+{% endblock %}

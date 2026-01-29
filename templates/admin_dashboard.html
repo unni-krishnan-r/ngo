@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_title %}Admin: NGO Verification{% endblock %}
+
+{% block content %}
+<p class="alert alert-info">Default Admin: admin@ngo.com / adminpass</p>
+
+<h3>NGOs Pending Verification</h3>
+
+{% if unverified_ngos %}
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">User ID</th>
+                <th scope="col">Email</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ngo in unverified_ngos %}
+            <tr>
+                <td>{{ ngo.id }}</td>
+                <td>{{ ngo.email }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin_dashboard') }}" style="display: inline;">
+                        <input type="hidden" name="verify_user_id" value="{{ ngo.id }}">
+                        <button type="submit" class="btn btn-sm btn-primary">Verify NGO</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-success" role="alert">
+        All registered NGOs are currently verified.
+    </div>
+{% endif %}
+{% endblock %}

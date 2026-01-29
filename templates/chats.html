@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+.chat-card{
+    background:#121212;
+    border-radius:18px;
+    padding:14px 16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+    transition:0.2s;
+}
+.chat-card:hover{
+    background:#1b1b1b;
+}
+.chat-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.avatar{
+    width:42px;
+    height:42px;
+    background:#262626;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:#a3a3ff;
+}
+.last-msg{
+    color:#9e9e9e;
+    font-size:12px;
+}
+.time{
+    color:#9e9e9e;
+    font-size:12px;
+}
+</style>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h5 class="fw-bold mb-0">Chats</h5>
+        <small class="text-secondary">Rescue & emergency contacts</small>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+        <a href="/chatbot" class="fs-5 text-decoration-none">🤖</a>
+        <a href="/notifications"
+           class="text-decoration-none position-relative fs-5">
+            🔔
+            <span class="position-absolute top-0 start-100 translate-middle
+                         badge rounded-pill bg-danger">
+                {{ chats|sum(attribute='unread') }}
+            </span>
+        </a>
+    </div>
+</div>
+{% for chat in chats %}
+<a href="/chat/{{ chat.id }}" class="text-decoration-none text-white">
+<div class="chat-card">
+    <div class="chat-left">
+        <div class="avatar">
+            {{ chat.name[0]|upper }}
+        </div>
+        <div>
+            <div class="fw-bold">{{ chat.name }}</div>
+            <div class="last-msg">
+                {{ chat.last_message[:40] }}{% if chat.last_message|length > 40 %}...{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="text-end">
+        <div class="time">{{ chat.time }}</div>
+        {% if chat.unread > 0 %}
+        <span class="badge bg-primary rounded-pill">{{ chat.unread }}</span>
+        {% endif %}
+    </div>
+</div>
+</a>
+{% endfor %}
+{% if chats|length == 0 %}
+<div class="text-secondary mt-4">No active chats yet.</div>
+{% endif %}
+{% endblock %}

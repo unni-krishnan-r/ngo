@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- MAP-FIRST CONTAINER -->
+<div class="position-relative" style="margin:-12px;">
+
+    <!-- HEADER -->
+    <div class="position-absolute w-100 px-3"
+         style="top:12px; z-index:600;">
+        <div class="fw-bold">🚩 Active Disaster Zones</div>
+        <small class="text-secondary">High-risk areas requiring attention</small>
+    </div>
+
+    <!-- LEGEND CHIPS -->
+    <div class="position-absolute d-flex flex-column gap-2"
+         style="top:60px; right:12px; z-index:600;">
+        <span class="badge rounded-pill bg-danger">RED</span>
+        <span class="badge rounded-pill bg-warning text-dark">ORANGE</span>
+        <span class="badge rounded-pill bg-info text-dark">YELLOW</span>
+        <span class="badge rounded-pill bg-success">GREEN</span>
+    </div>
+
+    <!-- MAP -->
+    <div id="map" style="height:75vh;"></div>
+</div>
+
+<!-- BOTTOM INFO PANEL -->
+<div class="bg-dark rounded-top-4 p-3 mt-2">
+    <h6 class="fw-bold mb-2">Zone Information</h6>
+    <p class="text-secondary small mb-0">
+        Tap on a highlighted zone to view disaster details and severity.
+    </p>
+</div>
+
+<!-- LEAFLET -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    var centerLat = 10.0;
+    var centerLng = 76.0;
+
+    {% for alert in alerts %}
+        {% if alert.intensity == 'RED' %}
+            centerLat = 10 + Math.random();
+            centerLng = 76 + Math.random();
+        {% endif %}
+    {% endfor %}
+
+    var map = L.map('map').setView([centerLat, centerLng], 7);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    function getColor(level) {
+        if (level === "RED") return "red";
+        if (level === "ORANGE") return "orange";
+        if (level === "YELLOW") return "yellow";
+        return "green";
+    }
+
+    {% for alert in alerts %}
+    var circle = L.circle(
+        [10 + Math.random(), 76 + Math.random()],
+        {
+            radius: 30000,
+            color: getColor("{{ alert.intensity }}"),
+            fillColor: getColor("{{ alert.intensity }}"),
+            fillOpacity: 0.35
+        }
+    ).addTo(map);
+
+    {% if alert.intensity == 'RED' %}
+        circle.getElement()?.classList.add("pulse");
+    {% endif %}
+
+    circle.bindPopup(
+        "<b>{{ alert.disaster_type }}</b><br>" +
+        "Severity: {{ alert.intensity }}<br>" +
+        "{{ alert.message }}"
+    );
+    {% endfor %}
+</script>
+
+<style>
+.pulse {
+    animation: pulseZone 1.5s infinite;
+}
+@keyframes pulseZone {
+    0% { opacity: 0.35; }
+    50% { opacity: 0.75; }
+    100% { opacity: 0.35; }
+}
+</style>
+
+{% endblock %}

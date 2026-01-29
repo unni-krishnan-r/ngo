@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hamburger (top-right) -->
+<div style="position:absolute; right:20px; top:10px;">
+    <a href="{{ url_for('profile_menu') }}" class="text-white fs-3" style="text-decoration:none;">
+        ☰
+    </a>
+</div>
+
+<!-- PROFILE HEADER -->
+<div class="text-center mb-4">
+    {% set img_path = 'static/profile_photos/user_' ~ user.id ~ '.jpg' %}
+
+{% if img_path %}
+    <img src="/{{ img_path }}"
+         class="mx-auto mb-2 rounded-circle"
+         style="width: 90px; height: 90px; object-fit: cover;">
+{% else %}
+    <div 
+        class="mx-auto mb-2 rounded-circle bg-primary text-white fw-bold"
+        style="width: 90px; height: 90px; line-height: 90px; font-size: 36px;"
+    >
+        {{ user.username[0].upper() }}
+    </div>
+{% endif %}
+
+
+    <h4 class="text-white fw-bold mb-0">{{ user.username }}</h4>
+    <small class="text-secondary">{{ user.role }}</small>
+</div>
+
+<!-- LOCATION CARD -->
+<div class="bg-dark rounded-4 p-3 mb-4 text-white">
+    <h6 class="fw-bold mb-1">📍 Location Settings</h6>
+    <p class="small text-secondary mb-2">
+        Feed based on:
+        {{ user.home_lat }}, {{ user.home_long }}
+    </p>
+    <button class="btn btn-outline-primary btn-sm rounded-pill">
+        Update Location
+    </button>
+</div>
+
+<!-- PROFILE DETAILS -->
+<h6 class="text-secondary fw-bold small mb-2">PROFILE DETAILS</h6>
+
+<div class="bg-dark rounded-4 p-3 mb-4 text-white">
+    <p class="mb-1"><b>Name:</b> {{ user.username }}</p>
+    <p class="mb-1"><b>Role:</b> {{ user.role }}</p>
+    <p class="mb-1"><b>Bio:</b> {{ user.bio or 'Not added yet' }}</p>
+    <p class="mb-1"><b>Gender:</b> {{ user.gender or 'Not added yet' }}</p>
+    <p class="mb-1"><b>Blood Group:</b> {{ user.blood_group or 'Not added yet' }}</p>
+    <p class="mb-1"><b>DOB:</b> {{ user.dob or 'Not added yet' }}</p>
+    <p class="mb-1"><b>Height:</b>
+        {% if user.height_cm %}
+            {{ user.height_cm }} cm
+        {% else %}
+            Not added yet
+        {% endif %}
+    </p>
+</div>
+<!-- MY POSTS -->
+<h6 class="text-secondary fw-bold small mb-2">MY POSTS</h6>
+{% if posts %}
+    {% for post in posts %}
+    <div class="bg-dark rounded-4 p-3 mb-3 text-white">
+        <p class="mb-1">{{ post.content }}</p>
+        <small class="text-secondary">
+            {{ post.timestamp.strftime('%d %b %H:%M') }}
+        </small>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="bg-dark rounded-4 p-3 text-center text-secondary text-white">
+        You haven’t posted any updates yet.
+    </div>
+{% endif %}
+{% endblock %}

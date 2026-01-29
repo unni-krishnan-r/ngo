@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 shadow border-0">
+    <h3 class="fw-bold mb-3">📢 Issue Early Warning</h3>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Disaster Type</label>
+            <input type="text" name="type" class="form-control" placeholder="e.g., Flash Flood" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Intensity Level</label>
+            <select name="intensity" class="form-select">
+                <option value="RED">RED (Immediate Evacuation)</option>
+                <option value="ORANGE">ORANGE (High Alert)</option>
+                <option value="YELLOW">YELLOW (Monitoring)</option>
+                <option value="GREEN">GREEN (All Clear)</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Warning Message</label>
+            <textarea name="message" class="form-control" rows="3" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Suggested Escape Route</label>
+            <input type="text" name="escape" class="form-control" placeholder="e.g., Move to North Highlands" required>
+        </div>
+        <button type="submit" class="btn btn-danger w-100 fw-bold">PUBLISH OFFICIAL ALERT</button>
+    </form>
+</div>
+{% endblock %}

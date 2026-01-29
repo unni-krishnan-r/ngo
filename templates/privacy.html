@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h5 class="fw-bold mb-3 text-center">Privacy & Visibility</h5>
+
+<div class="bg-dark rounded-4 p-4 shadow-sm">
+
+    <form method="POST">
+        <p class="text-secondary small">
+            Control what other users can see about you.
+        </p>
+
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" checked disabled>
+            <label class="form-check-label">
+                Show name on posts
+            </label>
+        </div>
+
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" checked disabled>
+            <label class="form-check-label">
+                Allow rescue teams to view profile details
+            </label>
+        </div>
+
+        <div class="alert alert-secondary rounded-4 small mt-3">
+            More features coming soon — currently everything is visible to rescue authorities only.
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

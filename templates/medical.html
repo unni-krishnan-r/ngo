@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h5 class="fw-bold mb-3 text-center">Medical Information</h5>
+
+<div class="bg-dark rounded-4 p-4 shadow-sm">
+
+    <p class="text-secondary small">
+        Medical details help rescue teams provide correct assistance.
+    </p>
+
+    <ul class="text-secondary small">
+        <li>Blood group: {{ user.blood_group or 'Not provided' }}</li>
+        <li>Gender: {{ user.gender or 'Not provided' }}</li>
+        <li>DOB: {{ user.dob or 'Not provided' }}</li>
+        <li>Height: {{ user.height_cm or 'Not provided' }} cm</li>
+    </ul>
+
+    <div class="alert alert-info rounded-4 small">
+        Editing is available in <strong>Edit Profile</strong>.
+    </div>
+
+</div>
+
+{% endblock %}

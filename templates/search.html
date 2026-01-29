@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- SEARCH HEADER -->
+<div class="mb-3">
+    <h5 class="fw-bold mb-1">Search</h5>
+    <small class="text-secondary">
+        Find updates, risk zones, and rescued persons
+    </small>
+</div>
+
+<!-- SEARCH BAR -->
+<form action="/search" method="GET" class="mb-3">
+    <input type="text" name="q" value="{{ query or '' }}"
+           class="form-control rounded-pill shadow-sm"
+           placeholder="Search locations, shelters, alerts…">
+</form>
+
+<!-- ================= RESULTS (PLACED JUST AFTER SEARCH BAR) ================= -->
+{% if query %}
+
+<h6 class="fw-bold mt-2 mb-2">
+    🔍 Results for "{{ query }}"
+</h6>
+
+<!-- POSTS -->
+{% if posts %}
+<div class="mb-3">
+    <div class="text-secondary small mb-1">Posts</div>
+    {% for p in posts %}
+    <a href="/post/{{ p.id }}" class="d-block bg-dark rounded-4 p-3 mb-2 text-white text-decoration-none">
+        <div class="fw-bold">{{ p.title }}</div>
+        <small class="text-secondary">{{ p.content[:80] }}...</small><br>
+        <small class="text-secondary">by {{ p.user.username }}</small>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- RESCUED PEOPLE -->
+{% if people %}
+<div class="mb-3">
+    <div class="text-secondary small mb-1">Rescued Persons</div>
+    {% for r in people %}
+    <div class="bg-dark rounded-4 p-3 mb-2">
+        <div class="fw-bold">{{ r.name }}</div>
+        <small class="text-success">{{ r.health_condition }}</small><br>
+        <small class="text-secondary">{{ r.current_location }}</small>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- ALERT RESULTS -->
+{% if alerts %}
+<div class="mb-3">
+    <div class="text-secondary small mb-1">Alerts</div>
+    {% for a in alerts %}
+    <div class="bg-dark rounded-4 p-3 mb-2">
+        <span class="badge bg-danger">{{ a.intensity }}</span>
+        <div class="fw-bold mt-1">{{ a.disaster_type }}</div>
+        <small class="text-secondary">{{ a.message }}</small>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- USER RESULTS -->
+{% if users %}
+<div class="mb-3">
+    <div class="text-secondary small mb-1">Users</div>
+    {% for u in users %}
+    <div class="bg-dark rounded-4 p-3 mb-2">
+        <div class="fw-bold">{{ u.username }}</div>
+        <a href="/user/{{ u.id }}" class="text-info text-decoration-none">👤 View</a>
+        <a href="/message/{{ u.id }}" class="text-success text-decoration-none ms-3">💬 Message</a>
+
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if not posts and not people and not alerts and not users %}
+<div class="alert alert-warning rounded-4 mt-2">
+    No matching results found.
+</div>
+{% endif %}
+
+{% endif %}
+<!-- ================= END RESULTS SECTION ================= -->
+
+
+<!-- CURRENT / FREQUENT NEWS -->
+<div class="mb-4 mt-3">
+    <h6 class="fw-bold mb-2">📰 Current Updates</h6>
+
+    {% if alerts %}
+        {% for alert in alerts[:3] %}
+        <div class="bg-dark rounded-4 p-3 mb-2">
+            <span class="badge 
+                {% if alert.intensity == 'RED' %}bg-danger
+                {% elif alert.intensity == 'ORANGE' %}bg-warning text-dark
+                {% elif alert.intensity == 'YELLOW' %}bg-info text-dark
+                {% else %}bg-success{% endif %}
+            ">
+                {{ alert.intensity }}
+            </span>
+            <div class="fw-bold mt-1">{{ alert.disaster_type }}</div>
+            <small class="text-secondary">{{ alert.message }}</small>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="text-secondary small">
+            No active alerts right now.
+        </div>
+    {% endif %}
+</div>
+
+<!-- ACTIVE RED ZONES -->
+<div class="mb-4">
+    <h6 class="fw-bold mb-2">🚩 Active Red Zones</h6>
+
+    <a href="/red_zones"
+       class="d-block bg-dark rounded-4 p-3 text-decoration-none text-white">
+        <div class="fw-bold">View High-Risk Areas</div>
+        <small class="text-secondary">
+            Open disaster map and severity zones
+        </small>
+    </a>
+</div>
+
+<!-- FIND RESCUED FAMILY -->
+<div class="mb-4">
+    <h6 class="fw-bold mb-2">🔍 Find Rescued Family</h6>
+
+    <a href="/rescue_search"
+       class="d-block bg-dark rounded-4 p-3 text-decoration-none text-white">
+        <div class="fw-bold">Search Rescued Persons</div>
+        <small class="text-secondary">
+            Find people and shelters after evacuation
+        </small>
+    </a>
+</div>
+{% endblock %}

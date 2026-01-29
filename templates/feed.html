@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- FEED HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">For you</h5>
+
+    {% if user_zone %}
+    <a href="/zone_alert"
+       class="zone-alert-icon {{ user_zone }}">
+        !
+    </a>
+    {% endif %}
+</div>
+
+<!-- OFFICIAL ALERTS (PINNED STYLE) -->
+{% for alert in alerts %}
+<div class="bg-dark rounded-4 p-3 mb-3">
+    <span class="badge
+        {% if alert.intensity == 'RED' %}bg-danger
+        {% elif alert.intensity == 'ORANGE' %}bg-warning text-dark
+        {% elif alert.intensity == 'YELLOW' %}bg-info text-dark
+        {% else %}bg-success{% endif %}
+    ">
+        {{ alert.intensity }}
+    </span>
+
+    <div class="fw-bold mt-2">{{ alert.disaster_type }}</div>
+    <small class="text-secondary">{{ alert.message }}</small>
+</div>
+{% endfor %}
+
+<!-- COMMUNITY POSTS (CLICKABLE) -->
+{% for post in posts %}
+
+<a href="/post/{{ post.id }}" class="text-decoration-none text-white">
+
+<div class="border-bottom border-secondary py-3">
+
+    <div class="d-flex gap-2">
+        <!-- Avatar -->
+        <div class="rounded-circle bg-secondary"
+             style="width:40px;height:40px;"></div>
+
+        <div class="flex-grow-1">
+            <div class="fw-bold">
+                User {{ post.user_id }}
+                {% if post.is_sos %}
+                <span class="badge bg-danger ms-1">SOS</span>
+                {% endif %}
+            </div>
+
+            <div class="small text-secondary">
+                {{ post.timestamp.strftime('%b %d • %I:%M %p') }}
+            </div>
+
+            <div class="mt-1">
+                {{ post.content.split('\n')[0] }}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</a>
+
+{% endfor %}
+
+{% if not alerts and not posts %}
+<div class="text-center text-secondary mt-5">
+    <p class="mb-1">No updates near you right now</p>
+    <small>Official alerts and community updates will appear here.</small>
+</div>
+{% endif %}
+{% if alerts and posts %}
+<hr class="border-secondary">
+{% endif %}
+
+
+{% endblock %}

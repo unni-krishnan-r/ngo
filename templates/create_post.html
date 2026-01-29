@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container text-white py-3" style="max-width: 480px;">
+
+    <!-- Header -->
+    <div class="d-flex align-items-center mb-4">
+        <a href="/" class="text-white fs-4 me-3 text-decoration-none">←</a>
+        <h5 class="mb-0 fw-bold">Create Post</h5>
+    </div>
+
+    <!-- FORM -->
+    <!-- IMPORTANT: enctype is REQUIRED for image upload -->
+    <form method="POST" enctype="multipart/form-data">
+
+        <!-- IMAGE UPLOAD -->
+        <div class="mb-3">
+            <label class="form-label text-secondary">
+                Add Image (optional)
+            </label>
+            <input type="file"
+                   name="image"
+                   accept="image/*"
+                   class="form-control bg-dark text-white border-secondary">
+        </div>
+
+        <!-- TITLE -->
+        <div class="mb-3">
+            <input type="text"
+                   name="title"
+                   class="form-control bg-dark text-white border-secondary"
+                   placeholder="Title (short summary)"
+                   required>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="mb-3">
+            <textarea name="content"
+                      rows="5"
+                      class="form-control bg-dark text-white border-secondary"
+                      placeholder="Describe the situation in detail…"></textarea>
+        </div>
+
+        <!-- LOCATION -->
+        <div class="mb-3">
+            <label class="form-label text-secondary">Location</label>
+            <input type="text"
+                   name="location"
+                   value="Auto-detected location"
+                   class="form-control bg-dark text-white border-secondary">
+            <small class="text-secondary">
+                Editable if needed
+            </small>
+        </div>
+
+        <!-- POST TYPE -->
+        <div class="mb-4">
+            <label class="form-label text-secondary">Post Type</label>
+            <select name="post_type"
+                    class="form-select bg-dark text-white border-secondary">
+                <option value="update">General Update</option>
+                <option value="info">Information</option>
+                <option value="sos">🚨 SOS / Emergency</option>
+            </select>
+        </div>
+
+        <!-- SUBMIT -->
+        <button type="submit"
+                class="btn btn-primary w-100 rounded-pill py-2">
+            Publish
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 shadow-sm border-0 mb-4 rounded-4">
+    <h4 class="fw-bold">🔍 Family Member Search</h4>
+    <form method="GET" class="d-flex gap-2">
+        <input type="text" name="name" class="form-control rounded-pill" placeholder="Enter name to search...">
+        <button type="submit" class="btn btn-primary rounded-pill px-4">Search</button>
+    </form>
+</div>
+
+{% if results %}
+    {% for person in results %}
+    <div class="card p-3 mb-2 shadow-sm border-start border-4 border-success rounded-3">
+        <h5 class="fw-bold mb-0">{{ person.name }}</h5>
+        <p class="mb-1 text-success small"><strong>Status:</strong> {{ person.health_condition }}</p>
+        <p class="mb-0 x-small text-muted"><strong>Moved To:</strong> {{ person.current_location }}</p>
+    </div>
+    {% endfor %}
+{% elif request.args.get('name') %}
+    <div class="alert alert-warning rounded-4">No records found. Data is updated hourly by rescue teams.</div>
+{% endif %}
+{% endblock %}
